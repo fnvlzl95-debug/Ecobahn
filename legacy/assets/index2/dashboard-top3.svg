@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 178" fill="none">
+  <g font-family="Pretendard, sans-serif" font-weight="850" font-size="24">
+    <circle cx="26" cy="31" r="19" fill="#0C8768"/><text x="26" y="39" text-anchor="middle" fill="#fff">1</text>
+    <text x="70" y="40" fill="#4C5954">나무 심기</text>
+    <rect x="250" y="24" width="250" height="16" rx="8" fill="#0C8768"/>
+    <circle cx="26" cy="89" r="19" fill="#43A871"/><text x="26" y="97" text-anchor="middle" fill="#fff">2</text>
+    <text x="70" y="98" fill="#4C5954">플라스틱 줄이기</text>
+    <rect x="250" y="82" width="180" height="16" rx="8" fill="#43A871"/>
+    <circle cx="26" cy="147" r="19" fill="#8EC46C"/><text x="26" y="155" text-anchor="middle" fill="#fff">3</text>
+    <text x="70" y="156" fill="#4C5954">에너지 절약</text>
+    <rect x="250" y="140" width="142" height="16" rx="8" fill="#8EC46C"/>
+  </g>
+  <text x="552" y="45" text-anchor="middle" fill="#D9991F" font-family="Pretendard, sans-serif" font-size="34" font-weight="950">1</text>
+  <text x="552" y="103" text-anchor="middle" fill="#B9C1BE" font-family="Pretendard, sans-serif" font-size="34" font-weight="950">2</text>
+  <text x="552" y="161" text-anchor="middle" fill="#CE8D5B" font-family="Pretendard, sans-serif" font-size="34" font-weight="950">3</text>
+</svg>

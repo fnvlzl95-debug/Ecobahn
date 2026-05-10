@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 94" fill="none">
+  <text x="0" y="17" fill="#62736C" font-family="Pretendard, sans-serif" font-size="13" font-weight="800">1. 나무 심기</text>
+  <text x="0" y="48" fill="#62736C" font-family="Pretendard, sans-serif" font-size="13" font-weight="800">2. 플라스틱 줄이기</text>
+  <text x="0" y="79" fill="#62736C" font-family="Pretendard, sans-serif" font-size="13" font-weight="800">3. 에너지 절약</text>
+  <rect x="144" y="7" width="102" height="7" rx="3.5" fill="#16745C"/>
+  <rect x="144" y="38" width="78" height="7" rx="3.5" fill="#4AA681"/>
+  <rect x="144" y="69" width="68" height="7" rx="3.5" fill="#9BCB83"/>
+</svg>

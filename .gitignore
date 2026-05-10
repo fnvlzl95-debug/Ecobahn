@@ -1,0 +1,7 @@
+.next
+node_modules
+.codex-artifacts
+out
+dist
+*.log
+.DS_Store

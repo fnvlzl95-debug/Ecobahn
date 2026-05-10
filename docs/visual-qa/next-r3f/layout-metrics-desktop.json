@@ -1,0 +1,44 @@
+[
+  {
+    "name": "hero",
+    "width": 1440,
+    "height": 828,
+    "top": 72
+  },
+  {
+    "name": "proof",
+    "width": 1322,
+    "height": 828,
+    "top": 900
+  },
+  {
+    "name": "platform",
+    "width": 1440,
+    "height": 936,
+    "top": 1728
+  },
+  {
+    "name": "impact",
+    "width": 1322,
+    "height": 828,
+    "top": 2664
+  },
+  {
+    "name": "stories",
+    "width": 1322,
+    "height": 828,
+    "top": 3492
+  },
+  {
+    "name": "journey",
+    "width": 1322,
+    "height": 828,
+    "top": 4320
+  },
+  {
+    "name": "resources",
+    "width": 1322,
+    "height": 828,
+    "top": 5148
+  }
+]

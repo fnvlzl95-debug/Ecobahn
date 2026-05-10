@@ -1,0 +1,1919 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ecobahn</title>
+  <style>
+    :root {
+      --page: 724px;
+      --green-900: #063f32;
+      --green-800: #0b5440;
+      --green-700: #156b55;
+      --green-600: #2f8069;
+      --green-300: #a8cdbc;
+      --mint-100: #eef7f1;
+      --mint-050: #f7fbf8;
+      --line: #dfe8e2;
+      --ink: #153f35;
+      --muted: #77857f;
+      --soft: #f6f9f7;
+      --white: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: #eef4f1;
+      color: var(--ink);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: #eef4f1;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .page {
+      position: relative;
+      width: min(100%, var(--page));
+      margin: 0 auto;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 68% 5%, rgba(223, 239, 230, 0.95) 0 138px, transparent 139px),
+        linear-gradient(180deg, #ffffff 0%, #ffffff 100%);
+      box-shadow: 0 24px 70px rgba(12, 51, 39, 0.12);
+    }
+
+    .topbar {
+      height: 42px;
+      padding: 0 24px 0 21px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(17, 71, 57, 0.08);
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(12px);
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--green-800);
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 29px;
+      height: 29px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 62% 20%, #7fb69b 0 2px, transparent 3px),
+        linear-gradient(145deg, #166a56 0%, #063d32 100%);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4);
+    }
+
+    .logo-mark svg {
+      width: 18px;
+      height: 18px;
+      color: #ffffff;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      margin-left: auto;
+      color: #50625b;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .nav a {
+      color: inherit;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav a:hover {
+      color: var(--green-800);
+    }
+
+    .user-icon {
+      width: 16px;
+      height: 16px;
+      margin-left: 15px;
+      color: var(--green-700);
+    }
+
+    .hero {
+      position: relative;
+      height: 544px;
+      padding: 48px 0 0 58px;
+      isolation: isolate;
+      background:
+        radial-gradient(circle at 72% 14%, rgba(226, 240, 231, 0.85) 0 148px, transparent 149px),
+        linear-gradient(180deg, #fbfdfb 0%, #f6fbf8 60%, #eef8f3 100%);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 40px -18px 84px 174px;
+      z-index: -1;
+      background:
+        linear-gradient(90deg, rgba(250, 253, 251, 0.92) 0%, rgba(250, 253, 251, 0.58) 19%, rgba(250, 253, 251, 0) 42%),
+        url("assets/hero-landscape@2x.png") center bottom / cover no-repeat;
+      opacity: 0.96;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 82px;
+      height: 180px;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse at 0% 100%, #073f33 0 58px, transparent 59px),
+        radial-gradient(ellipse at 100% 100%, #063e32 0 72px, transparent 73px),
+        linear-gradient(0deg, rgba(10, 70, 56, 0.55), rgba(10, 70, 56, 0) 72%);
+      pointer-events: none;
+    }
+
+    .leaf-cluster {
+      position: absolute;
+      left: -10px;
+      bottom: 104px;
+      width: 115px;
+      height: 176px;
+      z-index: 0;
+      opacity: 0.98;
+    }
+
+    .leaf-cluster.right {
+      left: auto;
+      right: -18px;
+      bottom: 82px;
+      transform: scaleX(-1);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 23px;
+      padding: 0 13px 0 9px;
+      border: 1px solid #b9d7c8;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      color: #4c7b68;
+      font-size: 9px;
+      font-weight: 800;
+      box-shadow: 0 8px 18px rgba(19, 77, 59, 0.05);
+    }
+
+    .eyebrow svg {
+      width: 12px;
+      height: 12px;
+      color: #6ea64b;
+    }
+
+    .hero h1 {
+      margin: 14px 0 0;
+      max-width: 340px;
+      color: #0a5a44;
+      font-size: 44px;
+      line-height: 0.97;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    h1,
+    h2,
+    h3,
+    p,
+    a,
+    button {
+      word-break: keep-all;
+    }
+
+    .hero .lead {
+      margin: 18px 0 0;
+      color: #68746f;
+      font-size: 13px;
+      line-height: 1.6;
+      font-weight: 700;
+      letter-spacing: -0.1px;
+    }
+
+    .hero .copy {
+      margin: 14px 0 0;
+      max-width: 315px;
+      color: #77837e;
+      font-size: 10px;
+      line-height: 1.75;
+      font-weight: 700;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      height: 35px;
+      padding: 0 19px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(9, 75, 57, 0.24);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--green-800);
+      font-size: 8px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 8px 18px rgba(13, 63, 50, 0.05);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn svg {
+      width: 11px;
+      height: 11px;
+    }
+
+    .btn.primary {
+      border-color: #084b39;
+      background: #064d3a;
+      color: #ffffff;
+      box-shadow: 0 12px 24px rgba(6, 77, 58, 0.2);
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .stats-shell {
+      position: relative;
+      width: min(calc(100% - 68px), 656px);
+      margin: 36px auto 0;
+      height: 137px;
+      padding: 17px 22px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      border: 1px solid rgba(184, 210, 197, 0.7);
+      border-radius: 20px;
+      background: rgba(248, 252, 249, 0.88);
+      box-shadow: 0 18px 46px rgba(12, 56, 43, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+    }
+
+    .stat {
+      height: 101px;
+      padding: 20px 14px 12px;
+      display: grid;
+      grid-template-columns: 39px 1fr;
+      align-items: center;
+      column-gap: 10px;
+      border: 1px solid rgba(220, 229, 224, 0.95);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 10px 24px rgba(21, 56, 44, 0.06);
+    }
+
+    .stat .ico,
+    .feature-ico,
+    .step-ico {
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #eef6f1;
+      color: var(--green-700);
+    }
+
+    .stat .ico {
+      width: 38px;
+      height: 38px;
+    }
+
+    .stat svg {
+      width: 22px;
+      height: 22px;
+      stroke-width: 1.8;
+    }
+
+    .stat small {
+      display: block;
+      color: #83908a;
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: -0.1px;
+    }
+
+    .stat strong {
+      display: block;
+      margin-top: 5px;
+      color: var(--green-800);
+      font-size: 20px;
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: -0.4px;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 8px;
+      color: #8b9993;
+      font-size: 6.5px;
+      font-weight: 800;
+      letter-spacing: -0.1px;
+      white-space: nowrap;
+    }
+
+    .partners {
+      height: 188px;
+      padding-top: 37px;
+      text-align: center;
+      background: #ffffff;
+    }
+
+    .section-title {
+      margin: 0;
+      color: var(--green-800);
+      font-size: 18px;
+      line-height: 1.2;
+      font-weight: 900;
+      letter-spacing: -0.4px;
+      text-align: center;
+    }
+
+    .section-copy {
+      margin: 11px auto 0;
+      color: #9aa4a0;
+      font-size: 8px;
+      line-height: 1.6;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .brand-row {
+      width: 600px;
+      margin: 31px auto 0;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      align-items: center;
+      gap: 19px;
+      color: #969d9a;
+      filter: grayscale(1);
+      opacity: 0.9;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 22px;
+      color: #777f7b;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      white-space: nowrap;
+    }
+
+    .brand:nth-child(1) {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: -0.6px;
+    }
+
+    .brand:nth-child(6) {
+      font-family: Georgia, serif;
+      font-size: 12px;
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    .brand svg {
+      width: 22px;
+      height: 22px;
+      margin-right: 4px;
+    }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 25px;
+    }
+
+    .dots i {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #d7ddd9;
+    }
+
+    .dots i:first-child {
+      background: var(--green-700);
+    }
+
+    .features {
+      position: relative;
+      height: 446px;
+      padding: 44px 49px 0;
+      border-top: 1px solid rgba(14, 70, 54, 0.08);
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .features::before,
+    .process::before {
+      content: "";
+      position: absolute;
+      left: -60px;
+      right: -60px;
+      bottom: -16px;
+      height: 118px;
+      background:
+        radial-gradient(ellipse at 16% 56%, rgba(204, 225, 214, 0.5) 0 70px, transparent 72px),
+        radial-gradient(ellipse at 84% 62%, rgba(204, 225, 214, 0.54) 0 86px, transparent 88px),
+        linear-gradient(174deg, transparent 0 38%, rgba(222, 236, 229, 0.75) 39% 70%, transparent 71%);
+      pointer-events: none;
+    }
+
+    .leaf-divider {
+      display: block;
+      width: 78px;
+      height: 23px;
+      margin: 0 auto 11px;
+      color: #7eaa40;
+      opacity: 0.92;
+    }
+
+    .feature-grid {
+      position: relative;
+      z-index: 1;
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .feature-card {
+      height: 136px;
+      padding: 24px 19px 17px;
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      column-gap: 16px;
+      align-items: start;
+      border: 1px solid #e0e7e3;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.86);
+      box-shadow: 0 12px 26px rgba(18, 63, 48, 0.04);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-2px);
+      border-color: #c8dbd1;
+    }
+
+    .feature-ico {
+      width: 54px;
+      height: 54px;
+    }
+
+    .feature-ico svg {
+      width: 30px;
+      height: 30px;
+      stroke-width: 1.75;
+    }
+
+    .feature-card h3 {
+      margin: 2px 0 0;
+      color: var(--green-800);
+      font-size: 12px;
+      line-height: 1.3;
+      font-weight: 900;
+      letter-spacing: -0.2px;
+    }
+
+    .feature-card p {
+      margin: 10px 0 0;
+      color: #8f9c97;
+      font-size: 7px;
+      line-height: 1.7;
+      font-weight: 700;
+      letter-spacing: -0.05px;
+    }
+
+    .more {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 18px;
+      color: var(--green-800);
+      font-size: 7px;
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    .more svg {
+      width: 9px;
+      height: 9px;
+    }
+
+    .process {
+      position: relative;
+      height: 304px;
+      padding: 41px 60px 0;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .process::before {
+      top: -40px;
+      bottom: auto;
+      opacity: 0.72;
+      transform: rotate(180deg);
+    }
+
+    .process::after {
+      content: "";
+      position: absolute;
+      left: -12px;
+      bottom: -9px;
+      width: 90px;
+      height: 92px;
+      background:
+        radial-gradient(ellipse at 20% 54%, rgba(130, 181, 157, 0.5) 0 15px, transparent 16px),
+        radial-gradient(ellipse at 42% 38%, rgba(130, 181, 157, 0.45) 0 13px, transparent 14px),
+        radial-gradient(ellipse at 66% 24%, rgba(130, 181, 157, 0.4) 0 10px, transparent 11px);
+      opacity: 0.85;
+    }
+
+    .steps {
+      position: relative;
+      z-index: 1;
+      margin-top: 33px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 46px;
+    }
+
+    .step {
+      position: relative;
+      text-align: center;
+    }
+
+    .step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 42px;
+      left: calc(100% + 9px);
+      width: 40px;
+      height: 1px;
+      background: repeating-linear-gradient(90deg, #b8ccc2 0 3px, transparent 3px 6px);
+    }
+
+    .step:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      top: 39px;
+      left: calc(100% + 47px);
+      border-left: 5px solid #5d917c;
+      border-top: 3px solid transparent;
+      border-bottom: 3px solid transparent;
+    }
+
+    .step-num {
+      position: absolute;
+      left: -4px;
+      top: -14px;
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #3c8b72;
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: 900;
+    }
+
+    .step-box {
+      height: 112px;
+      padding: 22px 10px 12px;
+      border-radius: 56px 56px 8px 8px;
+      background: linear-gradient(180deg, #eef7f2 0%, #f8fbf9 100%);
+    }
+
+    .step-ico {
+      width: 46px;
+      height: 38px;
+      margin: 0 auto;
+      background: transparent;
+    }
+
+    .step-ico svg {
+      width: 38px;
+      height: 38px;
+      stroke-width: 1.55;
+    }
+
+    .step h3 {
+      margin: 10px 0 0;
+      color: var(--green-800);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: -0.2px;
+    }
+
+    .step p {
+      margin: 8px auto 0;
+      max-width: 82px;
+      color: #76857f;
+      font-size: 7px;
+      line-height: 1.55;
+      font-weight: 700;
+      letter-spacing: -0.1px;
+    }
+
+    .newsletter {
+      position: relative;
+      height: 250px;
+      padding: 20px 31px 0;
+      background: #ffffff;
+    }
+
+    .newsletter::before {
+      content: "";
+      position: absolute;
+      left: -42px;
+      top: -24px;
+      width: 130px;
+      height: 85px;
+      background: rgba(171, 213, 193, 0.62);
+      border-radius: 0 70px 70px 0;
+      transform: rotate(8deg);
+    }
+
+    .newsletter-card {
+      position: relative;
+      z-index: 1;
+      height: 223px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 326px 1fr;
+      gap: 30px;
+      align-items: center;
+      border: 1px solid #dfe7e2;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 12px 30px rgba(12, 57, 44, 0.05);
+    }
+
+    .news-visual {
+      position: relative;
+      height: 198px;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #153c2f url("assets/newsletter-nature@2x.png") center / cover no-repeat;
+      color: #ffffff;
+    }
+
+    .news-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(2, 30, 23, 0.64) 0%, rgba(2, 30, 23, 0.22) 48%, rgba(2, 30, 23, 0) 100%);
+    }
+
+    .news-visual-text {
+      position: absolute;
+      left: 28px;
+      top: 50px;
+      width: 240px;
+      color: #ffffff;
+      font-size: 15px;
+      line-height: 1.55;
+      font-weight: 850;
+      letter-spacing: -0.4px;
+    }
+
+    .news-visual-text svg {
+      display: block;
+      width: 140px;
+      height: 24px;
+      margin-top: 14px;
+      color: #b6c886;
+    }
+
+    .news-copy {
+      padding-right: 30px;
+    }
+
+    .kicker {
+      color: #2d876d;
+      font-size: 7px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .news-copy h2 {
+      margin: 12px 0 0;
+      max-width: 238px;
+      color: var(--green-800);
+      font-size: 20px;
+      line-height: 1.28;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+    }
+
+    .news-copy p {
+      margin: 14px 0 0;
+      color: #8c9893;
+      font-size: 8px;
+      line-height: 1.75;
+      font-weight: 700;
+    }
+
+    .subscribe {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .subscribe input {
+      width: 168px;
+      height: 35px;
+      padding: 0 16px;
+      border: 1px solid #a7c3b8;
+      border-radius: 8px;
+      outline: none;
+      color: var(--green-800);
+      font-size: 8px;
+      font-weight: 800;
+    }
+
+    .subscribe input::placeholder {
+      color: #a9b5b0;
+    }
+
+    .subscribe button {
+      width: 72px;
+      height: 35px;
+      border: 0;
+      border-radius: 8px;
+      background: #064d3a;
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: 900;
+      box-shadow: 0 10px 20px rgba(6, 77, 58, 0.16);
+      cursor: pointer;
+    }
+
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 14px;
+      color: #9aa6a1;
+      font-size: 7px;
+      font-weight: 700;
+    }
+
+    .check i {
+      width: 10px;
+      height: 10px;
+      border: 1px solid #cfd9d4;
+      background: #ffffff;
+    }
+
+    .cta {
+      position: relative;
+      height: 158px;
+      padding: 21px 32px 0;
+      background: #ffffff;
+    }
+
+    .cta-panel {
+      position: relative;
+      height: 136px;
+      overflow: hidden;
+      border-radius: 14px;
+      background:
+        radial-gradient(circle at 50% 8%, rgba(255, 255, 255, 0.98) 0 40px, rgba(255, 255, 255, 0) 42px),
+        linear-gradient(180deg, #eef8f3 0%, #dff2eb 100%);
+      text-align: center;
+    }
+
+    .cta-panel::before,
+    .cta-panel::after {
+      content: "";
+      position: absolute;
+      left: -20px;
+      right: -20px;
+      bottom: -2px;
+      height: 72px;
+      background:
+        radial-gradient(ellipse at 10% 74%, rgba(125, 185, 166, 0.3) 0 58px, transparent 59px),
+        radial-gradient(ellipse at 32% 80%, rgba(92, 168, 147, 0.22) 0 80px, transparent 81px),
+        radial-gradient(ellipse at 84% 72%, rgba(91, 169, 149, 0.28) 0 78px, transparent 79px);
+    }
+
+    .cta-panel::after {
+      left: auto;
+      right: 38px;
+      bottom: 19px;
+      width: 70px;
+      height: 90px;
+      background: none;
+      border-left: 2px solid rgba(255, 255, 255, 0.8);
+      border-radius: 40px;
+      transform: rotate(19deg);
+      box-shadow: 18px 12px 0 -16px rgba(255, 255, 255, 0.9), 34px 26px 0 -16px rgba(255, 255, 255, 0.9);
+      opacity: 0.92;
+    }
+
+    .cta-logo {
+      position: relative;
+      z-index: 1;
+      width: 24px;
+      height: 24px;
+      margin: 2px auto 8px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #166a56, #063d32);
+      color: #ffffff;
+    }
+
+    .cta-logo svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .cta h2 {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      color: var(--green-800);
+      font-size: 20px;
+      line-height: 1.2;
+      font-weight: 900;
+      letter-spacing: -0.6px;
+    }
+
+    .cta p {
+      position: relative;
+      z-index: 1;
+      margin: 7px 0 0;
+      color: #7d8b85;
+      font-size: 8px;
+      font-weight: 700;
+    }
+
+    .cta-actions {
+      position: relative;
+      z-index: 1;
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .cta-actions .btn {
+      height: 33px;
+      min-width: 124px;
+      font-size: 8px;
+    }
+
+    .footer {
+      position: relative;
+      height: 240px;
+      padding: 30px 37px 0;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 86% 32%, rgba(18, 107, 80, 0.28), transparent 150px),
+        linear-gradient(110deg, #064334 0%, #04392e 56%, #063f32 100%);
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .footer::before {
+      content: "";
+      position: absolute;
+      left: -16px;
+      bottom: 29px;
+      width: 260px;
+      height: 80px;
+      background:
+        radial-gradient(ellipse at 12% 100%, #8cbc73 0 44px, transparent 45px),
+        radial-gradient(ellipse at 30% 100%, #78aa68 0 40px, transparent 41px),
+        radial-gradient(ellipse at 51% 100%, #9bc56e 0 48px, transparent 49px),
+        radial-gradient(ellipse at 72% 100%, #649d68 0 42px, transparent 43px),
+        linear-gradient(168deg, transparent 0 29%, #74a963 30% 72%, transparent 73%);
+      opacity: 0.95;
+    }
+
+    .footer::after {
+      content: "";
+      position: absolute;
+      left: 151px;
+      bottom: 67px;
+      width: 70px;
+      height: 86px;
+      background:
+        linear-gradient(#ffffff, #ffffff) 31px 29px / 2px 58px no-repeat,
+        linear-gradient(25deg, transparent 47%, #ffffff 48% 52%, transparent 53%) 22px 12px / 46px 24px no-repeat,
+        linear-gradient(-25deg, transparent 47%, #ffffff 48% 52%, transparent 53%) 2px 27px / 47px 24px no-repeat;
+      opacity: 0.9;
+    }
+
+    .footer-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 205px 94px 86px 82px 98px;
+      gap: 14px;
+    }
+
+    .footer-brand .logo {
+      color: #ffffff;
+      font-size: 16px;
+    }
+
+    .footer-brand .logo-mark {
+      background: #ffffff;
+      color: var(--green-800);
+    }
+
+    .footer-brand .logo-mark svg {
+      color: var(--green-800);
+    }
+
+    .footer-brand p {
+      margin: 17px 0 0;
+      max-width: 168px;
+      font-size: 8px;
+      line-height: 1.8;
+      font-weight: 600;
+    }
+
+    .social {
+      display: flex;
+      gap: 11px;
+      margin-top: 16px;
+    }
+
+    .social a {
+      width: 17px;
+      height: 17px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 50%;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .social svg {
+      width: 11px;
+      height: 11px;
+    }
+
+    .footer-col h3 {
+      margin: 6px 0 15px;
+      color: #ffffff;
+      font-size: 8px;
+      font-weight: 900;
+    }
+
+    .footer-col a,
+    .footer-col span {
+      display: block;
+      margin-bottom: 10px;
+      color: rgba(255, 255, 255, 0.74);
+      font-size: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .contact-box {
+      width: 88px;
+      margin-top: 14px;
+      padding: 10px 8px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 6px;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 7px;
+      line-height: 1.6;
+      font-weight: 600;
+    }
+
+    .legal {
+      position: absolute;
+      z-index: 1;
+      left: 37px;
+      right: 37px;
+      bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: rgba(255, 255, 255, 0.58);
+      font-size: 7px;
+      font-weight: 600;
+    }
+
+    .legal-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .legal a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    @media (max-width: 724px) {
+      .page {
+        width: 100%;
+      }
+
+      .nav {
+        gap: 12px;
+      }
+
+      .hero {
+        padding-left: 34px;
+      }
+    }
+
+    /* Viewport-fit layout overrides: the first pass matched the reference image's
+       724px canvas; these rules make the same design fill the actual browser. */
+    :root {
+      --gutter: clamp(24px, 5vw, 72px);
+      --content-max: 1280px;
+    }
+
+    html,
+    body {
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    .page {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      box-shadow: none;
+    }
+
+    .topbar {
+      height: clamp(56px, 5vw, 72px);
+      padding-inline: var(--gutter);
+    }
+
+    .logo {
+      font-size: clamp(18px, 1.45vw, 23px);
+      gap: clamp(8px, 0.9vw, 12px);
+    }
+
+    .logo-mark {
+      width: clamp(32px, 2.6vw, 42px);
+      height: clamp(32px, 2.6vw, 42px);
+    }
+
+    .logo-mark svg {
+      width: 62%;
+      height: 62%;
+    }
+
+    .nav {
+      gap: clamp(14px, 2vw, 34px);
+      font-size: clamp(11px, 0.78vw, 14px);
+    }
+
+    .user-icon {
+      width: clamp(18px, 1.45vw, 23px);
+      height: clamp(18px, 1.45vw, 23px);
+      margin-left: clamp(14px, 1.6vw, 24px);
+    }
+
+    .hero {
+      min-height: clamp(590px, 62vh, 720px);
+      height: auto;
+      padding:
+        clamp(72px, 8vw, 116px)
+        var(--gutter)
+        clamp(130px, 13vw, 190px)
+        max(var(--gutter), calc((100vw - var(--content-max)) / 2 + var(--gutter)));
+    }
+
+    .hero::before {
+      inset:
+        clamp(40px, 5vw, 76px)
+        0
+        clamp(110px, 10vw, 156px)
+        clamp(320px, 39vw, 650px);
+      background:
+        linear-gradient(90deg, rgba(250, 253, 251, 0.94) 0%, rgba(250, 253, 251, 0.62) 20%, rgba(250, 253, 251, 0) 46%),
+        url("assets/hero-landscape@2x.png") center bottom / cover no-repeat;
+    }
+
+    .hero::after {
+      bottom: clamp(118px, 11vw, 168px);
+      height: clamp(170px, 18vw, 270px);
+    }
+
+    .leaf-cluster {
+      width: clamp(110px, 11vw, 170px);
+      height: auto;
+      bottom: clamp(145px, 13vw, 205px);
+    }
+
+    .leaf-cluster.right {
+      bottom: clamp(122px, 11vw, 176px);
+    }
+
+    .eyebrow {
+      height: clamp(27px, 2.35vw, 34px);
+      padding-inline: clamp(11px, 1vw, 16px);
+      font-size: clamp(10px, 0.78vw, 13px);
+    }
+
+    .eyebrow svg {
+      width: clamp(13px, 1vw, 17px);
+      height: clamp(13px, 1vw, 17px);
+    }
+
+    .hero h1 {
+      max-width: min(720px, 52vw);
+      font-size: clamp(54px, 6.2vw, 94px);
+      letter-spacing: -0.03em;
+    }
+
+    .hero .lead {
+      margin-top: clamp(18px, 2vw, 28px);
+      font-size: clamp(15px, 1.25vw, 20px);
+    }
+
+    .hero .copy {
+      max-width: 520px;
+      font-size: clamp(12px, 0.92vw, 16px);
+    }
+
+    .actions {
+      gap: clamp(12px, 1.2vw, 20px);
+      margin-top: clamp(22px, 2.3vw, 32px);
+    }
+
+    .btn {
+      height: clamp(40px, 3.4vw, 52px);
+      padding-inline: clamp(20px, 2vw, 32px);
+      font-size: clamp(11px, 0.78vw, 14px);
+    }
+
+    .btn svg {
+      width: clamp(13px, 1vw, 17px);
+      height: clamp(13px, 1vw, 17px);
+    }
+
+    .stats-shell {
+      position: relative;
+      width: min(calc(100% - (var(--gutter) * 2)), var(--content-max));
+      margin: clamp(36px, 4vw, 60px) auto clamp(40px, 5vw, 76px);
+      height: auto;
+      padding: clamp(18px, 2vw, 28px);
+      gap: clamp(14px, 1.4vw, 22px);
+      transform: none;
+    }
+
+    .stat {
+      min-height: clamp(118px, 9vw, 150px);
+      height: auto;
+      grid-template-columns: clamp(44px, 4vw, 62px) 1fr;
+      column-gap: clamp(12px, 1.2vw, 18px);
+      padding: clamp(20px, 2vw, 30px);
+    }
+
+    .stat .ico {
+      width: clamp(42px, 4vw, 62px);
+      height: clamp(42px, 4vw, 62px);
+    }
+
+    .stat svg {
+      width: 56%;
+      height: 56%;
+    }
+
+    .stat small {
+      font-size: clamp(10px, 0.78vw, 13px);
+    }
+
+    .stat strong {
+      font-size: clamp(26px, 2.4vw, 40px);
+    }
+
+    .stat span {
+      font-size: clamp(9px, 0.68vw, 12px);
+    }
+
+    .partners,
+    .features,
+    .process,
+    .newsletter,
+    .cta,
+    .footer {
+      height: auto;
+    }
+
+    .partners {
+      padding: clamp(72px, 7vw, 112px) var(--gutter) clamp(54px, 5vw, 78px);
+    }
+
+    .section-title {
+      font-size: clamp(24px, 2.2vw, 36px);
+      letter-spacing: -0.03em;
+    }
+
+    .section-copy {
+      font-size: clamp(11px, 0.85vw, 14px);
+    }
+
+    .brand-row {
+      width: min(calc(100% - (var(--gutter) * 2)), 1120px);
+      gap: clamp(18px, 3vw, 56px);
+    }
+
+    .brand,
+    .brand:nth-child(1),
+    .brand:nth-child(6) {
+      font-size: clamp(13px, 1vw, 18px);
+    }
+
+    .brand svg {
+      width: clamp(22px, 1.8vw, 30px);
+      height: clamp(22px, 1.8vw, 30px);
+    }
+
+    .features {
+      padding: clamp(72px, 7vw, 108px) var(--gutter) clamp(82px, 8vw, 128px);
+    }
+
+    .feature-grid {
+      width: min(calc(100% - (var(--gutter) * 2)), var(--content-max));
+      margin: clamp(36px, 3.8vw, 58px) auto 0;
+      gap: clamp(18px, 1.8vw, 28px);
+    }
+
+    .feature-card {
+      min-height: clamp(170px, 14vw, 220px);
+      height: auto;
+      grid-template-columns: clamp(58px, 5vw, 78px) 1fr;
+      column-gap: clamp(16px, 1.8vw, 28px);
+      padding: clamp(26px, 2.4vw, 38px);
+    }
+
+    .feature-ico {
+      width: clamp(58px, 5vw, 78px);
+      height: clamp(58px, 5vw, 78px);
+    }
+
+    .feature-card h3 {
+      font-size: clamp(15px, 1.15vw, 19px);
+    }
+
+    .feature-card p,
+    .more {
+      font-size: clamp(10px, 0.74vw, 13px);
+    }
+
+    .process {
+      padding: clamp(74px, 7vw, 110px) var(--gutter) clamp(86px, 8vw, 122px);
+    }
+
+    .steps {
+      width: min(calc(100% - (var(--gutter) * 2)), 1120px);
+      margin: clamp(44px, 4.5vw, 70px) auto 0;
+      gap: clamp(42px, 5vw, 88px);
+    }
+
+    .step-box {
+      min-height: clamp(140px, 12vw, 178px);
+      height: auto;
+      padding: clamp(28px, 2.6vw, 42px) clamp(14px, 1.5vw, 22px) clamp(20px, 2vw, 28px);
+      border-radius: 999px 999px 12px 12px;
+    }
+
+    .step-num {
+      width: clamp(27px, 2.4vw, 36px);
+      height: clamp(27px, 2.4vw, 36px);
+      font-size: clamp(10px, 0.86vw, 14px);
+    }
+
+    .step h3 {
+      font-size: clamp(14px, 1.05vw, 18px);
+    }
+
+    .step p {
+      max-width: 138px;
+      font-size: clamp(10px, 0.74vw, 13px);
+    }
+
+    .newsletter {
+      padding: clamp(48px, 5vw, 76px) var(--gutter) clamp(32px, 4vw, 58px);
+    }
+
+    .newsletter-card {
+      width: min(calc(100% - (var(--gutter) * 2)), var(--content-max));
+      min-height: clamp(320px, 28vw, 440px);
+      height: auto;
+      margin: 0 auto;
+      grid-template-columns: minmax(420px, 1.06fr) minmax(360px, 0.94fr);
+      gap: clamp(34px, 4vw, 72px);
+      padding: clamp(18px, 1.8vw, 28px);
+    }
+
+    .news-visual {
+      min-height: clamp(280px, 24vw, 390px);
+      height: 100%;
+    }
+
+    .news-visual-text {
+      left: clamp(32px, 3vw, 50px);
+      top: clamp(62px, 6vw, 98px);
+      width: min(420px, 72%);
+      font-size: clamp(19px, 1.8vw, 28px);
+    }
+
+    .news-copy h2 {
+      max-width: 440px;
+      font-size: clamp(26px, 2.4vw, 40px);
+    }
+
+    .news-copy p {
+      font-size: clamp(12px, 0.92vw, 15px);
+    }
+
+    .kicker,
+    .check {
+      font-size: clamp(10px, 0.72vw, 12px);
+    }
+
+    .subscribe input {
+      width: min(320px, 100%);
+      height: clamp(42px, 3.3vw, 52px);
+      font-size: clamp(11px, 0.78vw, 14px);
+    }
+
+    .subscribe button {
+      width: clamp(92px, 8vw, 124px);
+      height: clamp(42px, 3.3vw, 52px);
+      font-size: clamp(12px, 0.82vw, 15px);
+    }
+
+    .cta {
+      padding: clamp(32px, 4vw, 58px) var(--gutter) clamp(30px, 4vw, 52px);
+    }
+
+    .cta-panel {
+      width: min(calc(100% - (var(--gutter) * 2)), var(--content-max));
+      min-height: clamp(180px, 17vw, 250px);
+      height: auto;
+      margin: 0 auto;
+      padding: clamp(16px, 1.6vw, 26px) clamp(28px, 3vw, 48px) clamp(28px, 3vw, 44px);
+    }
+
+    .cta-logo {
+      width: clamp(30px, 2.7vw, 42px);
+      height: clamp(30px, 2.7vw, 42px);
+      margin-bottom: clamp(10px, 1.1vw, 18px);
+    }
+
+    .cta h2 {
+      font-size: clamp(27px, 2.55vw, 42px);
+    }
+
+    .cta p {
+      font-size: clamp(12px, 0.9vw, 15px);
+    }
+
+    .cta-actions {
+      margin-top: clamp(18px, 2vw, 30px);
+      gap: clamp(12px, 1.4vw, 22px);
+      flex-wrap: wrap;
+    }
+
+    .cta-actions .btn {
+      min-width: clamp(154px, 13vw, 205px);
+      height: clamp(42px, 3.3vw, 52px);
+      font-size: clamp(11px, 0.82vw, 14px);
+    }
+
+    .footer {
+      min-height: clamp(300px, 29vw, 420px);
+      padding: clamp(48px, 5vw, 74px) var(--gutter) clamp(34px, 4vw, 56px);
+    }
+
+    .footer-grid {
+      width: min(calc(100% - (var(--gutter) * 2)), var(--content-max));
+      margin: 0 auto;
+      grid-template-columns: minmax(250px, 1.5fr) repeat(4, minmax(120px, 1fr));
+      gap: clamp(28px, 4vw, 72px);
+    }
+
+    .footer-brand .logo {
+      font-size: clamp(20px, 1.5vw, 26px);
+    }
+
+    .footer-brand p {
+      max-width: 260px;
+      font-size: clamp(11px, 0.78vw, 14px);
+    }
+
+    .footer-col h3 {
+      font-size: clamp(12px, 0.86vw, 15px);
+    }
+
+    .footer-col a,
+    .footer-col span {
+      font-size: clamp(11px, 0.78vw, 14px);
+    }
+
+    .contact-box {
+      width: fit-content;
+      min-width: 132px;
+      font-size: clamp(10px, 0.72vw, 13px);
+    }
+
+    .legal {
+      position: relative;
+      left: auto;
+      right: auto;
+      bottom: auto;
+      width: min(calc(100% - (var(--gutter) * 2)), var(--content-max));
+      margin: clamp(46px, 6vw, 78px) auto 0;
+      font-size: clamp(10px, 0.72vw, 12px);
+    }
+
+    @media (max-width: 980px) {
+      .topbar {
+        gap: 18px;
+      }
+
+      .nav {
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .hero {
+        min-height: auto;
+        padding:
+          54px
+          var(--gutter)
+          300px
+          var(--gutter);
+      }
+
+      .hero::before {
+        inset: 230px 0 44px 0;
+      }
+
+      .hero h1 {
+        max-width: 620px;
+      }
+
+      .stats-shell {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .step::before,
+      .step::after {
+        display: none;
+      }
+
+      .newsletter-card {
+        grid-template-columns: 1fr;
+      }
+
+      .news-copy {
+        padding: 0 8px 12px;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      :root {
+        --gutter: 18px;
+      }
+
+      .topbar {
+        height: auto;
+        min-height: 60px;
+        padding-block: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .nav {
+        order: 3;
+        width: 100%;
+        max-width: 100%;
+        padding-bottom: 6px;
+      }
+
+      .user-icon {
+        flex: 0 0 auto;
+        margin-left: auto;
+      }
+
+      .hero {
+        padding-bottom: 300px;
+      }
+
+      .hero::before {
+        inset: 270px -120px 28px -80px;
+      }
+
+      .hero h1 {
+        max-width: 100%;
+        font-size: clamp(42px, 12vw, 56px);
+      }
+
+      .actions {
+        flex-wrap: wrap;
+      }
+
+      .stats-shell,
+      .feature-grid,
+      .steps,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-shell {
+        width: calc(100% - (var(--gutter) * 2));
+      }
+
+      .brand-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+      }
+
+      .newsletter-card,
+      .cta-panel,
+      .feature-grid,
+      .steps,
+      .footer-grid,
+      .legal {
+        width: 100%;
+      }
+
+      .cta h2 {
+        max-width: 320px;
+        margin-inline: auto;
+        font-size: clamp(24px, 7.4vw, 30px);
+      }
+
+      .news-visual {
+        min-height: 260px;
+      }
+
+      .subscribe {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .subscribe input,
+      .subscribe button {
+        width: 100%;
+      }
+
+      .legal {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="logo" href="#" aria-label="Ecobahn home">
+        <span class="logo-mark">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M7.4 16.2c6.7-.8 9.8-5.3 10.5-11.2-5.8.7-10.4 3.8-11.2 10.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M6.7 17.3 17 7M10.2 12.3l.8 3.7M13.3 9.5l3.3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </span>
+        Ecobahn
+      </a>
+      <nav class="nav" aria-label="주요 메뉴">
+        <a href="#">캠페인</a>
+        <a href="#">브랜드</a>
+        <a href="#">리워드</a>
+        <a href="#">저탄소 인증센터</a>
+        <a href="#">AI 스튜디오</a>
+        <a href="#">구독</a>
+        <a href="#">뉴스</a>
+        <a href="#">About</a>
+      </nav>
+      <svg class="user-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="8" r="3.2" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M5.8 19c.9-3.2 3-5 6.2-5s5.3 1.8 6.2 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </header>
+
+    <section class="hero">
+      <svg class="leaf-cluster" viewBox="0 0 120 180" fill="none" aria-hidden="true">
+        <path d="M34 173C49 126 35 78 19 38" stroke="#0a4a39" stroke-width="4" stroke-linecap="round"/>
+        <path d="M34 128c-22-13-29-34-21-60 24 16 34 35 21 60Z" fill="#0b5a43"/>
+        <path d="M51 145c4-27 22-43 54-49-5 30-23 47-54 49Z" fill="#0f6b4d"/>
+        <path d="M42 111c2-25 18-40 45-45-2 25-16 40-45 45Z" fill="#3d8760"/>
+        <path d="M29 88C10 77 5 57 13 33c19 12 27 30 16 55Z" fill="#176247"/>
+        <path d="M57 173c6-35 24-59 55-73-4 39-22 62-55 73Z" fill="#0f4e3e"/>
+      </svg>
+      <svg class="leaf-cluster right" viewBox="0 0 120 180" fill="none" aria-hidden="true">
+        <path d="M34 173C49 126 35 78 19 38" stroke="#0a4a39" stroke-width="4" stroke-linecap="round"/>
+        <path d="M34 128c-22-13-29-34-21-60 24 16 34 35 21 60Z" fill="#0b5a43"/>
+        <path d="M51 145c4-27 22-43 54-49-5 30-23 47-54 49Z" fill="#0f6b4d"/>
+        <path d="M42 111c2-25 18-40 45-45-2 25-16 40-45 45Z" fill="#3d8760"/>
+        <path d="M29 88C10 77 5 57 13 33c19 12 27 30 16 55Z" fill="#176247"/>
+        <path d="M57 173c6-35 24-59 55-73-4 39-22 62-55 73Z" fill="#0f4e3e"/>
+      </svg>
+
+      <div class="eyebrow">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5.5 15.8c7.7-.7 11.6-5 12.8-11.1-6.1 1.1-10.4 5-11.1 12.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M5.6 18.4 16.5 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        지속가능한 브랜드의 시작, 에코반
+      </div>
+      <h1>Sustainable<br>Brand Journey</h1>
+      <p class="lead">지금 에코반에서 지속가능한 브랜드 여정을 시작하세요.</p>
+      <p class="copy">지속가능 캠페인, 기후행동, 저탄소 인증까지<br>모두 한 곳에서 손쉽게 실천할 수 있습니다.</p>
+      <div class="actions">
+        <a class="btn primary" href="#">지금 시작하기
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn" href="#">서비스 보기
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+    </section>
+
+    <section class="stats-shell" aria-label="핵심 지표">
+        <article class="stat">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 20V9.5l5-2.6 5 2.6V20M14.5 12l5-2.4V20M7.5 20v-5h4v5M8 11h3M17 13h1.2M17 16h1.2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span><small>참여 브랜드</small><strong>501+</strong><span>지속적으로 함께하는 브랜드</span></span>
+        </article>
+        <article class="stat">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11.5" cy="12.5" r="6.5" stroke="currentColor"/><circle cx="11.5" cy="12.5" r="2.4" stroke="currentColor"/><path d="M16.2 7.8 20 4m-2.2.2h2.4v2.4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span><small>캠페인 목표</small><strong>5</strong><span>2026년 목표 캠페인</span></span>
+        </article>
+        <article class="stat">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5.8 17.6c8.1-.9 11.9-5.3 12.8-12.3-7 .9-11.4 4.7-12.3 12.8Z" stroke="currentColor" stroke-linejoin="round"/><path d="M5 19 17 7m-5 5v5.3" stroke="currentColor" stroke-linecap="round"/></svg></span>
+          <span><small>탄소 저감</small><strong>3,230t</strong><span>누적 CO₂ 저감량</span></span>
+        </article>
+        <article class="stat">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.5h8l3 3V20H7z" stroke="currentColor" stroke-linejoin="round"/><path d="M15 4.5V8h3M4.5 8.5h8v8h-8zM7 11.4h3M7 14h3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span><small>임팩트 리포트</small><strong>28</strong><span>발행 완료 리포트</span></span>
+        </article>
+    </section>
+
+    <section class="partners">
+      <h2 class="section-title">함께하는 파트너</h2>
+      <p class="section-copy">더 나은 지구를 위해 함께하는 브랜드의 기관</p>
+      <div class="brand-row" aria-label="파트너 로고">
+        <div class="brand">AMOREPACIFIC</div>
+        <div class="brand"><svg viewBox="0 0 32 18" fill="currentColor" aria-hidden="true"><path d="M3 9C7 2 18-1 29 2 25 10 13 19 3 16c3-1 7-3 11-7C10 9 6 9 3 9Z"/></svg>HYUNDAI</div>
+        <div class="brand"><svg viewBox="0 0 22 22" fill="currentColor" aria-hidden="true"><circle cx="11" cy="11" r="10"/><path d="M11 5v9.5h4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>LOTTE</div>
+        <div class="brand"><svg viewBox="0 0 28 26" fill="currentColor" aria-hidden="true"><circle cx="7" cy="13" r="5"/><circle cx="15" cy="6" r="5"/><circle cx="20" cy="17" r="5"/></svg>CJ</div>
+        <div class="brand"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M12 5v14M16 9a4 4 0 1 0 0 6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>LG</div>
+        <div class="brand">Pulmuone</div>
+      </div>
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </section>
+
+    <section class="features">
+      <svg class="leaf-divider" viewBox="0 0 100 28" fill="none" aria-hidden="true">
+        <path d="M4 15h32M64 15h32" stroke="currentColor" stroke-width="1"/>
+        <path d="M50 17c-9-2-13-8-13-15 9 1 14 6 13 15Z" stroke="currentColor" stroke-width="2" fill="none"/>
+        <path d="M52 16c4-8 12-11 22-9-4 9-12 12-22 9Z" stroke="currentColor" stroke-width="2" fill="none"/>
+      </svg>
+      <h2 class="section-title">플랫폼 주요 기능</h2>
+      <p class="section-copy">에코반이 제공하는 다양한 ESG 솔루션으로<br>지속가능한 변화를 만들어보세요.</p>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <span class="feature-ico"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M7 17c2 1 3.8 2.8 5 5l4 3 6-2.5c1.8-.8 3.2-2.6 4-4.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 14v7.5l7 5.5M11 13c4.8-.6 7.5-3.4 8.2-8.2-4.8.7-7.6 3.4-8.2 8.2Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 15 18 7" stroke="currentColor" stroke-linecap="round"/></svg></span>
+          <span><h3>ESG 실천 캠페인</h3><p>시작형 캠페인에 참여하고<br>브랜드의 ESG 가치를 실천하세요.</p><a class="more" href="#">자세히 보기 <svg viewBox="0 0 24 24" fill="none"><path d="M6 12h11m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span>
+        </article>
+        <article class="feature-card">
+          <span class="feature-ico"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="14" cy="9" r="5" stroke="currentColor"/><path d="M5.5 26c1.1-6 4.2-9 9.2-9h3.2M24 14c-3.4 1.1-5.3 3.4-5.7 6.9 3.5-.3 5.8-2.3 6.9-5.7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="m18.3 21 6.7-6.7" stroke="currentColor" stroke-linecap="round"/></svg></span>
+          <span><h3>나의 기후행동</h3><p>일상 속 기후행동을 기록하고<br>포인트와 리워드를 받아보세요.</p><a class="more" href="#">자세히 보기 <svg viewBox="0 0 24 24" fill="none"><path d="M6 12h11m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span>
+        </article>
+        <article class="feature-card">
+          <span class="feature-ico"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m5 16 11-11h10v10L15 26Z" stroke="currentColor" stroke-linejoin="round"/><circle cx="21.5" cy="9.5" r="1.8" stroke="currentColor"/><path d="M13 18c4.6-.5 6.9-2.8 7.3-7.3-4.5.4-6.8 2.7-7.3 7.3Z" stroke="currentColor" stroke-linejoin="round"/><path d="m12 20 7-7" stroke="currentColor" stroke-linecap="round"/></svg></span>
+          <span><h3>에코반 스토어 라벨</h3><p>지속가능한 제품과 브랜드를<br>라벨로 확인하고 선택하세요.</p><a class="more" href="#">자세히 보기 <svg viewBox="0 0 24 24" fill="none"><path d="M6 12h11m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span>
+        </article>
+        <article class="feature-card">
+          <span class="feature-ico"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 4c-4 0-7.3 2.5-7.3 6.2 0 1.5.6 2.8 1.5 3.8-2.1.8-3.7 2.8-3.7 5.2 0 3.2 2.7 5.8 6 5.8h7c3.3 0 6-2.6 6-5.8 0-2.4-1.5-4.4-3.7-5.2.9-1 1.5-2.3 1.5-3.8C23.3 6.5 20 4 16 4Z" stroke="currentColor" stroke-linejoin="round"/><path d="M16 8v16M11 12h10M10 18h12" stroke="currentColor" stroke-linecap="round"/></svg></span>
+          <span><h3>AI 스튜디오</h3><p>AI로 ESG 콘텐츠를 만들고<br>캠페인 성과를 분석해보세요.</p><a class="more" href="#">자세히 보기 <svg viewBox="0 0 24 24" fill="none"><path d="M6 12h11m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span>
+        </article>
+        <article class="feature-card">
+          <span class="feature-ico"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M9 4.5h14v12.8c0 5-3 8.5-7 10.2-4-1.7-7-5.2-7-10.2Z" stroke="currentColor" stroke-linejoin="round"/><path d="M13 17c3.9-.5 5.8-2.5 6.2-6.2-3.8.4-5.8 2.3-6.2 6.2Z" stroke="currentColor" stroke-linejoin="round"/><path d="m12 19 6-6M11 27l-3 2M21 27l3 2" stroke="currentColor" stroke-linecap="round"/></svg></span>
+          <span><h3>저탄소 인증센터</h3><p>실천할 수 있는 저탄소 인증으로<br>브랜드의 가치를 높이세요.</p><a class="more" href="#">자세히 보기 <svg viewBox="0 0 24 24" fill="none"><path d="M6 12h11m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span>
+        </article>
+        <article class="feature-card">
+          <span class="feature-ico"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M23.5 9.5A10 10 0 1 1 16 6" stroke="currentColor" stroke-linecap="round"/><path d="M20 6h5v5M25 6l-9 9M12 11c4 .6 6 2.7 6 6.7-4-.6-6-2.7-6-6.7Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span><h3>에코반 플랜 구독</h3><p>맞춤형 ESG TOOL과 인사이트를<br>정기적으로 받아보세요.</p><a class="more" href="#">자세히 보기 <svg viewBox="0 0 24 24" fill="none"><path d="M6 12h11m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span>
+        </article>
+      </div>
+    </section>
+
+    <section class="process">
+      <h2 class="section-title">함께 만드는 지속가능한 변화</h2>
+      <p class="section-copy">간단한 4단계를 참여하고, 임팩트를 만들어보세요.</p>
+      <div class="steps">
+        <article class="step">
+          <span class="step-num">01</span>
+          <div class="step-box">
+            <span class="step-ico"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6 19c3 1.4 5.3 3.1 7 5h6c3.2 0 5.6-1.7 7-5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 15c5-.7 8-3.5 9-9-5.5 1-8.3 4-9 9Z" stroke="currentColor" stroke-linejoin="round"/><path d="m12 16 8-8" stroke="currentColor" stroke-linecap="round"/></svg></span>
+            <h3>참여</h3>
+            <p>캠페인 또는 서비스를 선택하고 참여합니다.</p>
+          </div>
+        </article>
+        <article class="step">
+          <span class="step-num">02</span>
+          <div class="step-box">
+            <span class="step-ico"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6 17c2-8 8.4-12 18-12" stroke="currentColor" stroke-linecap="round"/><path d="M8 18c5.2-.6 8-3.4 8.7-8.7-5.3.7-8.1 3.5-8.7 8.7Z" stroke="currentColor" stroke-linejoin="round"/><path d="m8 20 8-8M23 6l2 6" stroke="currentColor" stroke-linecap="round"/></svg></span>
+            <h3>활동</h3>
+            <p>일상 속 기후행동과 ESG 활동을 실천합니다.</p>
+          </div>
+        </article>
+        <article class="step">
+          <span class="step-num">03</span>
+          <div class="step-box">
+            <span class="step-ico"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m16 3 3 3.5 4.5.3.4 4.6 3.1 3.3-3.1 3.4-.4 4.5-4.5.3-3 3.6-3-3.6-4.5-.3-.4-4.5L5 14.7l3.1-3.3.4-4.6 4.5-.3Z" stroke="currentColor" stroke-linejoin="round"/><path d="m12.3 15.4 2.4 2.4 5-5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>인증</h3>
+            <p>활동 데이터 기반으로 저탄소 인증을 받습니다.</p>
+          </div>
+        </article>
+        <article class="step">
+          <span class="step-num">04</span>
+          <div class="step-box">
+            <span class="step-ico"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M8 4h11l5 5v19H8Z" stroke="currentColor" stroke-linejoin="round"/><path d="M19 4v6h5M12 22l3-4 3 2.5 4-6M12 13h4M12 17h2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>리포트</h3>
+            <p>임팩트 리포트를 확인하고 더 큰 변화를 만듭니다.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <div class="newsletter-card">
+        <div class="news-visual">
+          <div class="news-visual-text">
+            지속가능한 내일을 위한<br>작은 실천이 큰 변화를 만듭니다.
+            <svg viewBox="0 0 180 24" fill="none" aria-hidden="true">
+              <path d="M0 12h72M102 12h78" stroke="currentColor" stroke-width="1"/>
+              <path d="M85 13c-8-2-11-7-11-13 8 1 12 5 11 13Z" stroke="currentColor" stroke-width="2"/>
+              <path d="M88 13c4-6 10-9 18-7-3 7-9 9-18 7Z" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+        </div>
+        <div class="news-copy">
+          <div class="kicker">Eco Insight</div>
+          <h2>지속가능한 인사이트를<br>뉴스레터로 받아보세요</h2>
+          <p>에코반의 최신 소식, 캠페인, ESG 인사이트를<br>매주 이메일로 만나보세요.</p>
+          <form class="subscribe">
+            <input type="email" placeholder="이메일 주소를 입력하세요" aria-label="이메일 주소">
+            <button type="submit">구독하기</button>
+          </form>
+          <div class="check"><i></i> 개인정보 수집 및 이용에 동의합니다.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="cta-panel">
+        <div class="cta-logo">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M7.4 16.2c6.7-.8 9.8-5.3 10.5-11.2-5.8.7-10.4 3.8-11.2 10.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M6.7 17.3 17 7M10.2 12.3l.8 3.7M13.3 9.5l3.3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h2>지금, 에코반과 함께 시작하세요</h2>
+        <p>브랜드의 지속가능한 미래를 위한 여정에 에코반이 함께합니다.</p>
+        <div class="cta-actions">
+          <a class="btn primary" href="#"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5.8 17.6c8.1-.9 11.9-5.3 12.8-12.3-7 .9-11.4 4.7-12.3 12.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 19 17 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>캠페인 참여하기</a>
+          <a class="btn" href="#"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 9 8-5 8 5-8 5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7 12v6h10v-6" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>플랜 구독하기</a>
+          <a class="btn" href="#"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.7 12.8 6.6 15a3 3 0 0 0 4.2 4.2l2.1-2.1M15.3 11.2 17.4 9a3 3 0 0 0-4.2-4.2l-2.1 2.1M9.2 14.8l5.6-5.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>파트너 문의하기</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="#">
+            <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.4 16.2c6.7-.8 9.8-5.3 10.5-11.2-5.8.7-10.4 3.8-11.2 10.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M6.7 17.3 17 7M10.2 12.3l.8 3.7M13.3 9.5l3.3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+            Ecobahn
+          </a>
+          <p>지속가능한 브랜드 경험과 기업을 연결하는 ESG 통합 플랫폼</p>
+          <div class="social">
+            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="5" width="14" height="14" rx="4" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/></svg></a>
+            <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="7" width="16" height="10" rx="3" stroke="currentColor" stroke-width="2"/><path d="m10 10 5 2-5 2Z" fill="currentColor"/></svg></a>
+            <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none"><path d="M6.5 10v8M11 18v-5c0-2 1.2-3 3-3s3 1 3 3v5M6.5 7h.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>Service</h3>
+          <a href="#">ESG 실천 캠페인</a>
+          <a href="#">나의 기후행동</a>
+          <a href="#">에코반 스토어 라벨</a>
+          <a href="#">AI 스튜디오</a>
+          <a href="#">저탄소 인증센터</a>
+          <a href="#">에코반 플랜 구독</a>
+        </div>
+        <div class="footer-col">
+          <h3>Support</h3>
+          <a href="#">공지사항</a>
+          <a href="#">이용 가이드</a>
+          <a href="#">자주 묻는 질문</a>
+          <a href="#">자료실</a>
+          <a href="#">문의하기</a>
+        </div>
+        <div class="footer-col">
+          <h3>About</h3>
+          <a href="#">에코반 소개</a>
+          <a href="#">브랜드 스토리</a>
+          <a href="#">지속가능성</a>
+          <a href="#">언론보도</a>
+          <a href="#">파트너</a>
+        </div>
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <a href="#">이메일 문의</a>
+          <a href="#">협업 제안</a>
+          <a href="#">FAQ</a>
+          <div class="contact-box">contact@ecobahn.com<br>02-1234-5678</div>
+        </div>
+      </div>
+      <div class="legal">
+        <div class="legal-links">
+          <a href="#">이용약관</a>
+          <a href="#">개인정보처리방침</a>
+          <a href="#">쿠키정책</a>
+        </div>
+        <span>© 2026 ECOBAHN IMPACT Inc. All rights reserved.</span>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
